@@ -1,0 +1,45 @@
+<!--<?xml version="1.0" encoding="utf-8"?>-->
+<!--<!DOCTYPE hibernate-configuration PUBLIC-->
+<!--        "-//Hibernate/Hibernate Configuration DTD 3.0//EN"-->
+<!--        "http://hibernate.sourceforge.net/hibernate-configuration-3.0.dtd">-->
+<!--<hibernate-configuration>-->
+<!--    <session-factory>-->
+<!--        &lt;!&ndash; JDBC connection settings &ndash;&gt;-->
+<!--        &lt;!&ndash;        <property name="hibernate.connection.driver_class">com.mysql.cj.jdbc.Driver</property>&ndash;&gt;-->
+
+
+<!--        <property name="hibernate.connection.driver_class">-->
+<!--            org.sqlite.JDBC-->
+<!--        </property>-->
+<!--        &lt;!&ndash;        <property &ndash;&gt;-->
+<!--        &lt;!&ndash;                name="hibernate.connection.url">jdbc:mysql://localhost:3306/lab_hibernate?serverTimezone=UTC&ndash;&gt;-->
+<!--        &lt;!&ndash;        </property>&ndash;&gt;-->
+<!--        &lt;!&ndash;        <property name="hibernate.connection.username">root</property>&ndash;&gt;-->
+<!--        &lt;!&ndash;        <property name="hibernate.connection.password">password</property>&ndash;&gt;-->
+
+<!--        <property name="hibernate.connection.url">-->
+<!--            jdbc:sqlite:mydb.db-->
+<!--        </property>-->
+
+
+
+<!--        &lt;!&ndash; SQL dialect &ndash;&gt;-->
+
+<!--        &lt;!&ndash;        Dialect for My Sql&ndash;&gt;-->
+<!--        &lt;!&ndash;        <property name="hibernate.dialect">org.hibernate.dialect.MySQL8Dialect</property>&ndash;&gt;-->
+<!--        <property name="hibernate.dialect">-->
+<!--            org.hibernate.community.dialect.SQLiteDialect-->
+<!--        </property>-->
+
+<!--        &lt;!&ndash; Show SQL in console &ndash;&gt;-->
+<!--        <property name="show_sql">true</property>-->
+<!--        <property name="format_sql">true</property>-->
+
+<!--        &lt;!&ndash; Schema management (validate | update | create | create-drop) &ndash;&gt;-->
+<!--        <property name="hibernate.hbm2ddl.auto">update</property>-->
+
+<!--        &lt;!&ndash; Mapping &ndash;&gt;-->
+<!--        <mapping class="org.example.entity.Author"/>-->
+<!--        <mapping class="org.example.entity.Book"/>-->
+<!--    </session-factory>-->
+<!--</hibernate-configuration>-->
