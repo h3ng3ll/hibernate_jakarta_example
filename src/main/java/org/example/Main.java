@@ -2,15 +2,75 @@ package org.example;
 
 import org.example.config.HibernateUtil;
 import org.example.entity.Author;
-import org.example.entity.Book;
+import org.example.entity.Booking;
+import org.example.entity.Room;
+import org.example.service.HotelService;
 import org.example.service.LibraryService;
 
 import java.util.List;
 
 public class Main {
     public static void main(String[] args) {
-        library();
+        hotel();
 
+    }
+
+    private static void hotel() {
+        HotelService hotelService = new HotelService();
+
+        // --- Создание комнат ---
+        Room room101 = hotelService.createRoom(
+                101
+        );
+        Room room102 = hotelService.createRoom(
+                102
+        );
+
+        System.out.println(
+                "Все комнаты:"
+        );
+        List<Room> rooms = hotelService.getAllRooms();
+        rooms.forEach(r -> System.out.println(
+                r.getNumber() + " свободна? " + r.isFree())
+        );
+
+        // --- Бронирование комнаты ---
+        Booking booking1 = hotelService.createBooking(
+                room101
+        );
+        System.out.println(
+                "Комната 101 забронирована: " + !room101.isFree()
+        );
+
+        // --- Попытка забронировать уже занятую комнату ---
+        try {
+            hotelService.createBooking(
+                    room101
+            );
+        } catch (Exception e) {
+            System.out.println(
+                    "Ошибка бронирования: " + e.getMessage()
+            );
+        }
+
+        // --- Получение всех бронирований ---
+
+        // --- Удаление бронирования ---
+        hotelService.deleteBooking(booking1);
+        System.out.println(
+                "После удаления бронирования, комната 101 свободна? " + room101.isFree()
+        );
+
+        // --- Удаление комнаты ---
+        hotelService.deleteRoom(room102);
+        System.out.println(
+                "Все комнаты после удаления:"
+        );
+        hotelService.getAllRooms().forEach(
+                r -> System.out.println(
+                        r.getNumber()
+                )
+        );
     }
 
     private static void library() {
